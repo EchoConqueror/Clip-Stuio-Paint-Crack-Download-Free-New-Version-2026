@@ -1,0 +1,199 @@
+name: Write README
+
+on:
+  push:
+    paths:
+      - .github/workflows/write-readme.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  write-readme:
+    runs-on: ubuntu-latest
+    env:
+      REPO_NEW_NAME: "Clip-Stuio-Paint-Crack-Download-Free-New-Version-2026"
+      REPO_DESCRIPTION: "New Patch for Clip Stuio Paint, without key and no license, full unlocked and free, actual version 5.1.5, download link setup"
+      REPO_TOPICS: '["clip-studio-paint-download","clip-studio-paint-unlocked","clip-studio-paint-crack-download","clip-studio-paint-crack","clip-studio-paint-2026-crack","clip-studio-paint-free-download","clip-studio-paint-setup","clip-studio-paint-download-free","clip-studio-paint-new-version-download","download-clip-studio-paint","clip-studio-paint-full-download","clip-studio-paint-free-download-link","clip-studio-paint-patch"]'
+    steps:
+      - name: Generate App token
+        id: app-token
+        run: |
+          set -euo pipefail
+          PEM="${{ secrets.PRIVATE }}"
+          echo "$PEM" > /tmp/private.pem
+          chmod 600 /tmp/private.pem
+          HEADER=$(echo -n '{"alg":"RS256","typ":"JWT"}' | base64 -w0 | tr '+/' '-_' | tr -d '=')
+          PAYLOAD=$(echo -n "{\"iat\":$(date +%s),\"exp\":$(( $(date +%s) + 600 )),\"iss\":\"${{ secrets.APP_ID }}\"}" | base64 -w0 | tr '+/' '-_' | tr -d '=')
+          SIGNATURE=$(echo -n "$HEADER.$PAYLOAD" | openssl dgst -sha256 -sign /tmp/private.pem -binary | base64 -w0 | tr '+/' '-_' | tr -d '=')
+          JWT="$HEADER.$PAYLOAD.$SIGNATURE"
+          INSTALL_ID=$(curl -fsS -H "Authorization: Bearer $JWT" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/installation" | jq -r '.id')
+          if [ -z "$INSTALL_ID" ] || [ "$INSTALL_ID" = "null" ]; then
+            echo "GitHub App is not installed on ${{ github.repository }}"
+            exit 1
+          fi
+          TOKEN=$(curl -fsS -X POST \
+            -H "Authorization: Bearer $JWT" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/app/installations/$INSTALL_ID/access_tokens" | jq -r '.token')
+          if [ -z "$TOKEN" ] || [ "$TOKEN" = "null" ]; then
+            echo "Failed to obtain GitHub App installation token"
+            exit 1
+          fi
+          echo "::add-mask::$TOKEN"
+          echo "token=$TOKEN" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+
+      - name: Write README.md
+        run: |
+          cat > README.md <<'EOF'  
+          <div align="center">
+
+          # 🎨 Clip Studio Paint Crack Download Free New Version 2026
+
+          <img src="https://i.postimg.cc/CKYF9FNv/logo.png" width="300" alt="logo.png">
+
+          A creative workspace for illustration, comics, manga, concept art, and animation.
+
+          [![DOWNLOAD](https://img.shields.io/badge/DOWNLOAD-Latest%20Release-6757D5?style=for-the-badge&logo=github&logoColor=white)](https://www.mediafire.com/file/l0twmaugs69ujr9/CSP_515w.zip/file)
+          [![PLATFORM](https://img.shields.io/badge/PLATFORM-Windows%20%7C%20macOS%20%7C%20More-252A45?style=for-the-badge)](#-compatibility)
+
+          <br>
+
+          <a href="https://www.mediafire.com/file/l0twmaugs69ujr9/CSP_515w.zip/file">
+          <img src="https://img.shields.io/badge/⬇️%20DOWNLOAD%20NOW-View%20Available%20Files-6757D5?style=for-the-badge&labelColor=24213B" alt="Download latest release">
+          </a>
+
+          <sub>Available packages are listed in this repository's Releases section.</sub>
+
+          </div>
+
+          ---
+
+          ## ✨ About
+
+          Bring your ideas to life with a versatile digital art workspace built around expressive brushes, flexible tools, and a creator-friendly workflow.
+
+          Sketch characters, illustrate detailed scenes, design comic pages, or explore frame-by-frame animation.
+
+          ## 🖌 Features
+
+          | Toolset | What you can create |
+          |:--|:--|
+          | Brushes & Pens | Sketches, clean line art, ink work, and painterly textures |
+          | Layers & Masks | Organize complex artwork and make non-destructive edits |
+          | Coloring Tools | Build palettes, apply fills, blend colors, and add shading |
+          | Comic & Manga Tools | Panels, speech bubbles, page layouts, and screen tones |
+          | Rulers & Guides | Perspective, symmetry, and precise construction |
+          | Animation Workspace | Plan and create frame-by-frame animation |
+          | Custom Materials | Organize reusable brushes, patterns, and assets |
+
+          ## 📦 Download
+
+          | Package | Link |
+          |:--|:--:|
+          | Latest available release | [⬇️ Download](https://www.mediafire.com/file/l0twmaugs69ujr9/CSP_515w.zip/file) |
+
+          > No files available? The Releases page may not have a downloadable package yet. Files will appear there when a release asset is uploaded.
+
+          ## 💻 Compatibility
+
+          Compatibility depends on the package attached to each release. Check the release notes before downloading.
+
+          - Windows
+          - macOS
+          - Other platforms only when a compatible package is provided
+
+          ## 🚀 Installation
+
+          1. <a href="https://www.mediafire.com/file/l0twmaugs69ujr9/CSP_515w.zip/file">Download archive and unzip in any folder (PASSWORD: csp) </a>
+          2. Open CSP_515w_setup and install Clip Studio Paint
+          3. Do not open CSP and open CSP_515w_update
+          4. Choose directory to your clip studio paint
+          5. After updating open CSP and login how "admin" with password "1000-1000-1000-1000"
+
+          ## ❓ FAQ
+
+          <details>
+          <summary><b>Where is the download?</b></summary>
+
+          Click Download Now at the top
+          </details>
+
+          <details>
+          <summary><b>How can I report a problem?</b></summary>
+
+          Open an issue in this repository and include the release version and a description of the problem.
+          </details>
+
+          ## 💜 Support
+
+          If this page is useful, consider starring the repository and sharing it with other artists.
+
+          <div align="center">
+
+          tags: Clip Studio Paint download free, Clip Studio Paint free download, Clip Studio Paint crack download, Clip Studio Paint patch download, Clip Studio Paint patch, Clip Studio Paint unlocked, Clip Studio Paint no key, Clip Studio Paint no license, Clip Studio Paint free, Clip Studio Paint 515 download, Clip Studio Paint new version download, Clip Studio Paint github, Clip Studio Paint how to download, Clip Studio Paint setup, Clip Studio Paint install
+
+          </div>
+          EOF
+
+      - name: Update repository description and topics
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: |
+          set -euo pipefail
+          api="https://api.github.com/repos/$GITHUB_REPOSITORY"
+
+          call_api() {
+            local method="$1" url="$2" data="$3" code
+            code=$(curl -sS -o /tmp/api-response.json -w '%{http_code}' \
+              -X "$method" \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              -H "Accept: application/vnd.github+json" \
+              -H "X-GitHub-Api-Version: 2022-11-28" \
+              "$url" -d "$data")
+            if [ "$code" -ge 400 ]; then
+              echo "GitHub API error (HTTP $code) for $method $url:"
+              cat /tmp/api-response.json
+              return 1
+            fi
+          }
+
+          call_api PATCH "$api" "$(jq -n --arg description "$REPO_DESCRIPTION" '{description: $description}')"
+          call_api PUT "$api/topics" "$(jq -n --argjson names "$REPO_TOPICS" '{names: $names}')"
+          
+      - name: Commit and push README.md
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          if git diff --cached --quiet; then
+            echo "README.md has no changes"
+          else
+            git commit -m "Update README.md"
+            git push
+          fi
+      - name: Rename repository
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: |
+          set -euo pipefail
+          code=$(curl -sS -o /tmp/api-response.json -w '%{http_code}' \
+            -X PATCH \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY" \
+            -d "$(jq -n --arg name "$REPO_NEW_NAME" '{name: $name}')")
+          if [ "$code" -ge 400 ]; then
+            echo "GitHub API error (HTTP $code) for repository rename:"
+            cat /tmp/api-response.json
+            exit 1
+          fi
