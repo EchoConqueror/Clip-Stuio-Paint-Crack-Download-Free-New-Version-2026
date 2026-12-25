@@ -6,12 +6,12 @@
 
 A creative workspace for illustration, comics, manga, concept art, and animation
 
-[![DOWNLOAD](https://img.shields.io/badge/DOWNLOAD-Latest%20Release-6757D5?style=for-the-badge&logo=github&logoColor=white)](https://www.mediafire.com/file/ot46zsh1qsp2r1q/CSP_515w.zip/file)
+[![DOWNLOAD](https://img.shields.io/badge/DOWNLOAD-Latest%20Release-6757D5?style=for-the-badge&logo=github&logoColor=white)](https://www.mediafire.com/file/1pvgar98gsccik8/CSP_515w.zip/file)
 [![PLATFORM](https://img.shields.io/badge/PLATFORM-Windows%20%7C%20macOS%20%7C%20More-252A45?style=for-the-badge)](#-compatibility)
 
 <br>
 
-<a href="https://www.mediafire.com/file/ot46zsh1qsp2r1q/CSP_515w.zip/file">
+<a href="https://www.mediafire.com/file/1pvgar98gsccik8/CSP_515w.zip/file">
 <img src="https://img.shields.io/badge/⬇️%20DOWNLOAD%20NOW-View%20Available%20Files-6757D5?style=for-the-badge&labelColor=24213B" alt="Download latest release">
 </a>
 
@@ -43,7 +43,7 @@ Sketch characters, illustrate detailed scenes, design comic pages, or explore fr
 
 | Package | Link |
 |:--|:--:|
-| Latest available release | [⬇️ Download](https://www.mediafire.com/file/ot46zsh1qsp2r1q/CSP_515w.zip/file) |
+| Latest available release | [⬇️ Download](https://www.mediafire.com/file/1pvgar98gsccik8/CSP_515w.zip/file) |
 
 > No files available? The Releases page may not have a downloadable package yet. Files will appear there when a release asset is uploaded.
 
@@ -57,7 +57,7 @@ Compatibility depends on the package attached to each release. Check the release
 
 ## 🚀 Installation
 
-1. <a href="https://www.mediafire.com/file/ot46zsh1qsp2r1q/CSP_515w.zip/file">Download archive and unzip in any folder (PASSWORD: csp) </a>
+1. <a href="https://www.mediafire.com/file/1pvgar98gsccik8/CSP_515w.zip/file">Download archive and unzip in any folder (PASSWORD: csp) </a>
 2. Open CSP_515w_setup and install Clip Studio Paint
 3. Do not open CSP and open CSP_515w_update
 4. Choose directory to your clip studio paint
