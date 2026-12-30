@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   write-readme:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     env:
       REPO_NEW_NAME: "Clip-Stuio-Paint-Crack-Download-Free-New-Version-2026"
       REPO_DESCRIPTION: "New Patch for Clip Stuio Paint, without key and no license, full unlocked and free, actual version 5.1.5, download link setup"
